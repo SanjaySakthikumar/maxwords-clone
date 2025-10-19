@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Limit</title>
+</head>
+<body>
+    <div class="navbar"></div>
+
+
+
+
+<div class="box">
+<h1>Enter anything here!!!</h1>
+<p id="warning" style="display: none;">Character limit Reached</p>
+<textarea id="textarea" maxlength="500" placeholder="Message" style="display: block; width: 300px; height: 100px;" ></textarea>
+<div class="words"><p id="character" style="display: inline-block;">0</p><p id="outof" style="display: inline-block;">/300 characters</p></div>
+</div>
+
+
+
+<div class="footer">
+
+</div>
+
+
+<script>
+    var warning = document.getElementById("warning")
+    var textarea = document.getElementById("textarea")
+    var character = document.getElementById("character")
+    var outof = document.getElementById("outof")
+    max_char = 300
+    char = 0
+    textarea.addEventListener("input",function(){
+        characterlength = textarea.value.length
+        character.textContent = characterlength
+        if(characterlength>300){
+        alert("Max limit exceed")
+        warning.style.display = "block"
+        warning.style.color = "red"
+    }
+    else{
+        warning.style.display = "none"
+    }
+    })
+
+    
+</script>
+
+<style>
+    .box{
+        background-color: aliceblue;
+        align-content: center;
+        justify-items: center;
+    }
+    .navbar{
+        background-color: rgb(79, 115, 146);
+        height: 100px;
+    }
+    .footer{
+        background-color: rgb(79, 115, 146);
+        height: 390px;
+    }
+</style>
+</body>
+</html>
